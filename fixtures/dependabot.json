@@ -1,0 +1,25 @@
+{
+  "schema_version": "1",
+  "source": "dependabot",
+  "repository": "octo-org/demo",
+  "findings": [
+    {
+      "artifact": "requirements.txt",
+      "package": "example-lib",
+      "ecosystem": "pip",
+      "installed_version": "1.2.0",
+      "fixed_version": "1.2.1",
+      "severity": "HIGH",
+      "identifiers": [
+        "GHSA-demo-0001",
+        "CVE-2099-0001"
+      ],
+      "summary": "Illustrative dependency advisory used only for local tests.",
+      "references": [
+        "https://example.com/advisories/CVE-2099-0001"
+      ],
+      "known_exploited": false,
+      "epss_score": 0.01
+    }
+  ]
+}

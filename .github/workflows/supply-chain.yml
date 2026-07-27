@@ -1,0 +1,49 @@
+name: Build, SBOM and attest
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+      - name: Install build and SBOM tools
+        run: python -m pip install build cyclonedx-bom
+      - name: Install runtime package
+        run: python -m pip install .
+      - name: Build distributions
+        run: python -m build
+      - name: Generate CycloneDX SBOM
+        run: cyclonedx-py environment --output-format JSON --output-file dist/sbom.cdx.json
+      - name: Attest build provenance
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            dist/*.whl
+            dist/*.tar.gz
+      - name: Attest SBOM
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            dist/*.whl
+            dist/*.tar.gz
+          sbom-path: dist/sbom.cdx.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: python-distributions-and-sbom
+          path: dist/
+          if-no-files-found: error
