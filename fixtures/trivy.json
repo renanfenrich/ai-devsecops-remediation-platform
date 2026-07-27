@@ -1,0 +1,34 @@
+{
+  "SchemaVersion": 2,
+  "ArtifactName": "octo-org/demo",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "requirements.txt",
+      "Class": "lang-pkgs",
+      "Type": "pip",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2099-0002",
+          "PkgName": "example-parser",
+          "InstalledVersion": "3.0.0",
+          "FixedVersion": "3.0.1",
+          "Severity": "CRITICAL",
+          "Title": "Illustrative parser vulnerability",
+          "Description": "Synthetic Trivy record for deterministic local tests.",
+          "PrimaryURL": "https://example.com/advisories/CVE-2099-0002",
+          "References": [],
+          "Status": "fixed",
+          "CVSS": {
+            "example": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            }
+          },
+          "KnownExploited": false,
+          "EPSS": 0.02
+        }
+      ]
+    }
+  ]
+}

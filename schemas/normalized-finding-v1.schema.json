@@ -1,0 +1,243 @@
+{
+  "$defs": {
+    "ExploitabilityMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "attack_vector": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attack Vector"
+        },
+        "cvss_score": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cvss Score"
+        },
+        "epss_score": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Epss Score"
+        },
+        "known_exploited": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Known Exploited"
+        }
+      },
+      "title": "ExploitabilityMetadata",
+      "type": "object"
+    },
+    "FindingSource": {
+      "enum": [
+        "dependabot",
+        "trivy"
+      ],
+      "title": "FindingSource",
+      "type": "string"
+    },
+    "PolicyDecision": {
+      "enum": [
+        "approved",
+        "manual_review",
+        "rejected"
+      ],
+      "title": "PolicyDecision",
+      "type": "string"
+    },
+    "RecommendedAction": {
+      "enum": [
+        "propose_patch",
+        "human_triage",
+        "monitor"
+      ],
+      "title": "RecommendedAction",
+      "type": "string"
+    },
+    "Severity": {
+      "enum": [
+        "UNKNOWN",
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "artifact": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Artifact",
+      "type": "string"
+    },
+    "component": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Component",
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "exploitability": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ExploitabilityMetadata"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "finding_id": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Finding Id",
+      "type": "string"
+    },
+    "fixed_version": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fixed Version"
+    },
+    "installed_version": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Installed Version",
+      "type": "string"
+    },
+    "policy_decision": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PolicyDecision"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "recommended_next_action": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RecommendedAction"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "references": {
+      "items": {
+        "format": "uri",
+        "maxLength": 2083,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "References",
+      "type": "array"
+    },
+    "remediation_available": {
+      "title": "Remediation Available",
+      "type": "boolean"
+    },
+    "repository": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Repository",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "severity": {
+      "$ref": "#/$defs/Severity"
+    },
+    "source": {
+      "$ref": "#/$defs/FindingSource"
+    },
+    "vulnerability_identifiers": {
+      "items": {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Vulnerability Identifiers",
+      "type": "array"
+    }
+  },
+  "required": [
+    "finding_id",
+    "source",
+    "repository",
+    "artifact",
+    "component",
+    "installed_version",
+    "severity",
+    "vulnerability_identifiers",
+    "remediation_available"
+  ],
+  "title": "NormalizedFinding",
+  "type": "object"
+}
